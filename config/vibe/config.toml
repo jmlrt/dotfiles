@@ -2,30 +2,23 @@ theme = "auto"
 applied_migrations = [
     "bash_read_only_defaults_v1",
 ]
-models = [
-    { thinking = "low", alias = "glm-5-3" },
-    { thinking = "medium", alias = "mistral-large-4-0-3" },
-]
 active_model = ""
+enabled_plugins = [
+    "herdr",
+]
 voice_mode_enabled = true
 
+[[models]]
+thinking = "low"
+alias = "glm-5-3"
+
+[[models]]
+thinking = "medium"
+alias = "mistral-large-4-0"
+
 [tools.bash]
-allowlist = [
-    "basename",
+allowlist_extra = [
     "bash -n",
-    "cat",
-    "cd",
-    "comm",
-    "cut",
-    "date",
-    "diff",
-    "dirname",
-    "du",
-    "echo",
-    "file",
-    "find",
-    "fmt",
-    "fold",
     "gh auth status",
     "gh pr create",
     "gh pr view",
@@ -33,38 +26,18 @@ allowlist = [
     "git blame",
     "git check-ignore",
     "git commit",
-    "git diff",
     "git grep",
-    "git log",
     "git ls-files",
     "git ls-tree",
     "git remote get-url",
     "git rev-parse",
     "git show",
-    "git status",
     "git switch",
-    "grep",
-    "head",
-    "join",
-    "jq",
-    "less",
-    "ls",
     "make format",
     "make lint",
     "make test",
-    "md5sum",
-    "more",
-    "nl",
-    "od",
-    "paste",
-    "pwd",
-    "readlink",
-    "sha1sum",
-    "sha256sum",
-    "shasum",
     "shellcheck",
     "shfmt",
-    "sort",
     "spfm spotify count-tracks",
     "spfm spotify count-tracks-by-playlists",
     "spfm spotify find-duplicate-ids",
@@ -72,20 +45,9 @@ allowlist = [
     "spfm spotify find-relinked-tracks",
     "spfm spotify find-tracks",
     "spfm spotify list-playlists-with-track-counts",
-    "stat",
-    "sum",
-    "tac",
-    "tail",
-    "tr",
-    "tree",
-    "uname",
-    "uniq",
     "uv run pytest",
     "uv run ruff",
     "uv sync",
-    "wc",
-    "which",
-    "whoami",
     "yq -i '.'",
     "zsh -n",
 ]

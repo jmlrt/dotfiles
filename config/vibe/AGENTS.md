@@ -41,3 +41,14 @@
   when a technicality could let it through an allowlist prefix.
 - `jq` is read-only (no write-back equivalent of -i in normal use); fine
   as-is.
+
+## Session isolation (worktrees)
+
+- Repo has a GitHub remote (PR workflow): start every session in its own
+  git worktree via the `vibe:worktree` skill (`~/.vibe/worktrees/<repo>/<name>/`),
+  never in the shared main checkout. Branch named after the ticket it serves
+  (e.g. `issue-67-job-cancel`), created from the remote default branch.
+  One session = one worktree = one branch; one PR per branch.
+- Local-only repo (no remote): work on `main` directly, no worktree needed.
+- Never commit onto a branch your session did not create; if
+  `git branch --show-current` is not yours, stop.
