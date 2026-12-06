@@ -50,5 +50,5 @@
   (e.g. `issue-67-job-cancel`), created from the remote default branch.
   One session = one worktree = one branch; one PR per branch.
 - Local-only repo (no remote): work on `main` directly, no worktree needed.
-- Never commit onto a branch your session did not create; if
-  `git branch --show-current` is not yours, stop.
+- In a worktree session, never commit onto a branch your session did not
+  create; if `git branch --show-current` is not yours, stop.
