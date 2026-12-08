@@ -49,6 +49,10 @@
   never in the shared main checkout. Branch named after the ticket it serves
   (e.g. `issue-67-job-cancel`), created from the remote default branch.
   One session = one worktree = one branch; one PR per branch.
+- Sandbox override: this machine's nono sandbox only permits writes inside the
+  repo, and agent file tools are blocked under `~/.vibe/worktrees/`, so create
+  worktrees under `<repo>/.worktrees/<name>/` instead and add `.worktrees/` to
+  `.git/info/exclude`.
 - Local-only repo (no remote): work on `main` directly, no worktree needed.
 - In a worktree session, never commit onto a branch your session did not
   create; if `git branch --show-current` is not yours, stop.
