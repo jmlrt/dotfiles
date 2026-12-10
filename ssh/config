@@ -1,5 +1,4 @@
 Include ~/.colima/ssh_config
-Include ~/.ssh/config.local
 
 Host *
   AddKeysToAgent yes
