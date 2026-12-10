@@ -19,9 +19,20 @@
   semantic issue search. Connector schemas load lazily via
   `search_tool_functions`, so a connector you never call costs no context.
 - Use `gh` for anything that mutates (create/update PRs, issues, comments):
-  the GitHub App token is read-only for pull requests (403 on
-  `create_pull_request`); `gh` authenticates with your own keychain token.
-  `gh auth status`, `gh pr create`, `gh pr view` are allowlisted.
+  the GitHub App token is read-only for ALL mutations (403 on any write,
+  issues included); `gh` authenticates with your own keychain token.
+  `gh auth status`, `gh pr create`, `gh pr view` are allowlisted in Vibe's
+  bash allowlist, but in-session the nono sandbox blocks `gh` outright
+  (`~/.config/gh` unreadable). In-session rule: `connector_github_app` for
+  reads only; hand mutations to the user as ready-to-run `gh` commands
+  (e.g. an idempotent script in the scratchpad). On any
+  `NONO SANDBOX - PERMISSION DENIED`, load the `nono-sandbox` skill.
+- In-session, `git` also hits the nono sandbox (`~/.config/git/config.local`
+  unreadable). Workaround for reads/commits: prefix with
+  `GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null XDG_CONFIG_HOME=/tmp/nono-xdg`.
+  SSH is blocked too, so `git push` always fails in-session — hand push/PR
+  commands to the user, as a single script that `cd`s into the exact worktree
+  and names refs explicitly (`branch:branch`, never bare `HEAD:`).
 - When only a few fields of a large object are needed (release notes, issue
   state, PR status), prefer `gh api ... -q '<jq>'` or `gh ... --json FIELDS
   --jq ...` over the connector: connector results land in the conversation
