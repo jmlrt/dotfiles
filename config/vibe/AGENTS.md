@@ -14,22 +14,20 @@
 
 ## GitHub: connector vs `gh` CLI
 
-- Use the `connector_github_app` tools for reads where the full structured
-  object is useful: issue threads with comments, PR details/diff/reviews,
-  semantic issue search. Connector schemas load lazily via
-  `search_tool_functions`, so a connector you never call costs no context.
-- Use `gh` for anything that mutates (create/update PRs, issues, comments):
-  the GitHub App token is read-only for pull requests (403 on
-  `create_pull_request`); `gh` authenticates with your own keychain token.
-  `gh auth status`, `gh pr create`, `gh pr view` are allowlisted.
-- When only a few fields of a large object are needed (release notes, issue
-  state, PR status), prefer `gh api ... -q '<jq>'` or `gh ... --json FIELDS
-  --jq ...` over the connector: connector results land in the conversation
-  verbatim (a full release object is ~20k chars) and persist for the rest
-  of the session, while `gh -q` returns only the selected fields.
-- Rule of thumb: connector = full-payload reads; `gh` + `jq` = selective
-  reads and all writes. Check `/context` if the tools/conversation share
-  grows.
+- Connector = full-payload reads (`connector_github_app` for issue threads,
+  PR diffs/reviews, semantic search); schemas load lazily via
+  `search_tool_functions`. `gh` + `jq` = selective reads (`gh api -q '<jq>'`,
+  `gh ... --json FIELDS --jq ...`) and all writes. Connector results land in
+  the conversation verbatim (~20k chars for a full object) and persist;
+  `gh -q` returns only the fields you ask for. Check `/context` if the share
+  grows. The App token is read-only for ALL mutations (403 on any write);
+  `gh` authenticates with your own keychain token.
+- When running inside the nono sandbox, both `gh` (`~/.config/gh` unreadable)
+  and `git` (`~/.config/git/config.local` unreadable) are blocked. Rule:
+  connector for reads only; hand mutations and pushes to the user as
+  ready-to-run commands. Git workaround for reads/commits: prefix with
+  `GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null XDG_CONFIG_HOME=/tmp/nono-xdg`.
+  SSH is blocked too, so `git push` always fails in-session.
 
 ## Formatters: allow reformatting only, never content changes
 
