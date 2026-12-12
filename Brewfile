@@ -87,16 +87,9 @@ cask "visual-studio-code"
 mas "Bitwarden", id: 1352778147
 mas "Tailscale", id: 1475387142
 mas "WhatsApp", id: 310633997
-# Personal uv tools are listed bare (install commands in the comments) instead of
-# with a source: stanza: brew bundle rejects local paths by design, and its
-# `uv tool list` parser cannot read git sources back, so a sourced entry never
-# matches the installed tool. Bare entries let `brew bundle check`/`cleanup`
-# recognize the tools once installed.
-# NOTE: `brew bundle dump --force` strips this block and all inline comments;
-# restore them after every dump.
-uv "bw-backup" # personal tool: uv tool install --editable ~/Code/toolbox/bw-backup
-uv "clipmd" # personal tool: uv tool install --editable ~/Code/clipmd
+uv "bw-backup"
+uv "clipmd"
 uv "mistral-vibe"
 uv "pre-commit"
 uv "ruff"
-uv "spotfm" # personal tool: uv tool install --editable ~/Code/spotfm
+uv "spotfm"
