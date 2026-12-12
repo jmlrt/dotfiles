@@ -11,6 +11,7 @@ function symlink() {
 }
 
 symlink config/clipmd/config.yaml ~/.config/clipmd/config.yaml
+symlink config/gh/config.yml ~/.config/gh/config.yml
 symlink config/git/ignore ~/.config/git/ignore
 symlink config/ghostty/config ~/.config/ghostty/config
 symlink config/herdr/config.toml ~/.config/herdr/config.toml
