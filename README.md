@@ -42,6 +42,9 @@ ln -ns ~/Code/skills/<skill> ~/.vibe/skills/<skill>
 
 ## Notes
 
+- Brewfile notes that `brew bundle dump --force` strips on every run, so they live here instead:
+  - `bw-backup`, `clipmd`, `spotfm` are personal tools installed editable from `~/Code/...` (see bootstrap above). They are listed as bare `uv` entries in the Brewfile on purpose: `brew bundle` rejects local-path `source:` stanzas and its `uv tool list` parser cannot read git sources back, so a sourced entry never matches the installed tool. Bare entries let `brew bundle check`/`cleanup` recognize the tools once installed.
+  - `coreutils` is required for `shred`, used by `bw-backup`.
 - To migrate the GPG signing key manually:
 
 ```bash
