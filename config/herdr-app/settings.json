@@ -1,0 +1,13 @@
+{
+  "font_ligatures": false,
+  "minimum_contrast": 1,
+  "sounds": {
+    "enabled": false
+  },
+  "telemetry": false,
+  "terminal_cell_width": 1,
+  "terminal_line_height": 1,
+  "terminal_rtl": false,
+  "terminal_scroll_speed": 1,
+  "zoom": 0.8999999761581421
+}

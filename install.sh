@@ -11,8 +11,12 @@ function symlink() {
 }
 
 symlink config/clipmd/config.yaml ~/.config/clipmd/config.yaml
+symlink config/gh/config.yml ~/.config/gh/config.yml
 symlink config/git/ignore ~/.config/git/ignore
 symlink config/ghostty/config ~/.config/ghostty/config
+symlink config/herdr/config.toml ~/.config/herdr/config.toml
+symlink config/herdr-app/keys.json ~/.config/herdr-app/keys.json
+symlink config/herdr-app/settings.json ~/.config/herdr-app/settings.json
 symlink config/vim/vimrc ~/.vimrc
 symlink config/git/config ~/.config/git/config
 symlink config/markdownlint/markdownlint.yaml ~/.config/markdownlint/markdownlint.yaml
