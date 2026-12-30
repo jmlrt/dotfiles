@@ -28,6 +28,12 @@
   ready-to-run commands. Git workaround for reads/commits: prefix with
   `GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null XDG_CONFIG_HOME=/tmp/nono-xdg`.
   SSH is blocked too, so `git push` always fails in-session.
+  Sub-agents may lack shell access as well: when delegating a review or
+  diff, paste the diff (or a temp-file path) into the sub-agent's prompt
+  instead of asking it to run git. When handing the user PR-creation
+  commands, write the PR body to a temp file and hand over
+  `gh pr create --body-file <path>` — never nest markdown fences inside
+  `$(cat <<'EOF')` substitutions.
 
 ## Formatters: allow reformatting only, never content changes
 
