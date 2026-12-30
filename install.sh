@@ -14,6 +14,7 @@ symlink config/clipmd/config.yaml ~/.config/clipmd/config.yaml
 symlink config/gh/config.yml ~/.config/gh/config.yml
 symlink config/git/ignore ~/.config/git/ignore
 symlink config/ghostty/config ~/.config/ghostty/config
+symlink config/hammerspoon2/init.js ~/.config/Hammerspoon2/init.js
 symlink config/herdr/config.toml ~/.config/herdr/config.toml
 symlink config/herdr-app/keys.json ~/.config/herdr-app/keys.json
 symlink config/herdr-app/settings.json ~/.config/herdr-app/settings.json
@@ -24,7 +25,6 @@ symlink gnupg/gpg-agent.conf ~/.gnupg/gpg-agent.conf
 symlink ssh/config ~/.ssh/config
 mkdir -p ~/.ssh/sockets
 symlink config/tmux/tmux.conf ~/.config/tmux/tmux.conf
-symlink config/vscode/keybindings.json "$HOME/Library/Application Support/Code/User/keybindings.json"
 # NOTE: Vibe writes config.toml with an atomic rename, which replaces this
 # symlink with a regular file on every Vibe-side config save (including every
 # "always allow" approval). Re-run install.sh to restore the symlink; sync

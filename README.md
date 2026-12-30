@@ -17,8 +17,8 @@ brew bundle --file ~/Code/dotfiles/Brewfile
 # 3. Personal symlink config (need Synoligy Drive sync configured)
 ~/SynologyDrive/Dotfiles/install.sh
 
-# 4. Setup macOS keyboard window tiling (log out/in to apply)
-~/Code/dotfiles/scripts/macos-tiling.sh
+# 4. Open Hammerspoon 2, then allow it in Privacy & Security > System & App Protection Override ("Override System Protections") and in Notifications
+open -a "Hammerspoon 2"
 # Shortcut reference: see SHORTCUTS.md
 
 # 5. Setup my personal tools
