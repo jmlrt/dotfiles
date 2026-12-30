@@ -1,3 +1,4 @@
+tap "hammerspoon/tap"
 # Secure and free password manager for all of your devices
 brew "bitwarden-cli"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -68,6 +69,8 @@ cask "calibre"
 cask "firefox"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Desktop automation, scripted in JavaScript
+cask "hammerspoon/tap/hammerspoon2"
 # Desktop app for terminals and coding agents
 cask "herdr-app"
 # Knowledge base that works on top of a local folder of plain text Markdown files

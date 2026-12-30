@@ -2,42 +2,36 @@
 
 Consolidated reference of shortcuts defined or affected by this repo.
 
-## Window tiling (native macOS, written by `scripts/macos-tiling.sh`)
+## Hammerspoon 2 (`config/hammerspoon2/init.js`)
 
-All use the `cmd+ctrl` scheme. Applied after logging out/in.
+Global hotkeys, applied on save (the config reloads itself when a file in `config/hammerspoon2/` changes).
+
+### Window tiling
 
 | Shortcut | Action |
 |---|---|
-| `cmd+ctrl+left` / `cmd+ctrl+right` | Tile to left / right half |
-| `cmd+ctrl+up` / `cmd+ctrl+down` | Tile to top / bottom half |
-| `cmd+ctrl+U` / `cmd+ctrl+O` | Tile to top-left / top-right quarter |
-| `cmd+ctrl+J` / `cmd+ctrl+L` | Tile to bottom-left / bottom-right quarter |
-| `cmd+ctrl+Return` | Fill screen (maximize, not fullscreen) |
-| `cmd+ctrl+C` | Center window (does not resize) |
+| `cmd+ctrl+left` / `cmd+ctrl+right` | Left / right half |
+| `cmd+ctrl+up` / `cmd+ctrl+down` | Top / bottom half |
+| `cmd+ctrl+1` / `cmd+ctrl+2` | Top-left / top-right quarter |
+| `cmd+ctrl+3` / `cmd+ctrl+4` | Bottom-left / bottom-right quarter |
+| `ctrl+alt+left` / `ctrl+alt+right` | Cycle through horizontal thirds |
+| `ctrl+alt+up` / `ctrl+alt+down` | Cycle through vertical thirds |
+| `cmd+alt+ctrl+up` | Maximize (not fullscreen) |
+| `cmd+alt+ctrl+F` | Toggle maximize |
+| `cmd+alt+ctrl+left` / `cmd+alt+ctrl+right` | Move to previous / next display |
+| `cmd+alt+C` | Center window (does not resize) |
+| `cmd+alt+Z` | Undo last window move |
 
-Limitations:
-- Delivered to the front app, which performs the action — apps that don't
-  implement the standard Window > Move & Resize behavior (e.g. Bitwarden)
-  ignore these shortcuts.
-- Moving a window to another display has no native macOS hotkey.
+### Other
+
+| Shortcut | Action |
+|---|---|
+| `cmd+alt+shift+D` | Highlight the mouse pointer for 3s |
+
+Menu bar items: ☕/💤 toggles display sleep prevention (click), 🍒 starts a 25 min pomodoro (menu).
 
 ## Ghostty (`config/ghostty/config`)
 
 | Shortcut | Action |
 |---|---|
 | `cmd+@` (global) | Toggle quick terminal |
-
-Ghostty's default `cmd+ctrl+arrow` binds are unbound so they don't shadow the
-tiling shortcuts above.
-
-## VS Code (`config/vscode/keybindings.json`)
-
-No custom shortcuts — built-ins on `cmd+ctrl+left/right` (smart select, move
-editor to group, terminal pane resize) are removed so the tiling shortcuts
-reach the system.
-
-## Maintenance
-
-After changing any of the above: edits to Ghostty/VS Code configs apply
-immediately (symlinked); tiling changes require re-running
-`scripts/macos-tiling.sh` and logging out/in.
