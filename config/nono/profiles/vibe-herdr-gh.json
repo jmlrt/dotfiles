@@ -1,0 +1,14 @@
+{
+  "$schema": "https://nono.sh/schemas/nono-profile.schema.json",
+  "extends": "vibe-herdr",
+  "filesystem": {
+    "read_file": [
+      "/Users/jmlrt/.config/gh/config.yml"
+    ]
+  },
+  "meta": {
+    "description": "vibe-herdr plus read-only access to gh's secret-free config.yml so the gh CLI can start inside the sandbox. Deliberately still blocked: ~/.config/gh/hosts.yml (OAuth token) and ~/.config/git/config.local (GPG signing key).",
+    "name": "vibe-herdr-gh",
+    "version": "1.0.0"
+  }
+}

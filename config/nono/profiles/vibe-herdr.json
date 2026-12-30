@@ -1,0 +1,105 @@
+{
+  "command_args": [],
+  "commands": {
+    "allow": [],
+    "deny": []
+  },
+  "credential_capture": {},
+  "credential_providers": {},
+  "credential_routes": [],
+  "diagnostics": {
+    "network_denial_audit": {},
+    "redaction": {
+      "extra_env_vars": []
+    },
+    "suppress_system_services": []
+  },
+  "env_credentials": {},
+  "extends": [
+    "nolabs-ai/mistral-vibe"
+  ],
+  "filesystem": {
+    "allow": [],
+    "allow_file": [],
+    "bypass_protection": [],
+    "deny": [],
+    "read": [
+      "/Users/jmlrt/Code/dotfiles/config/vibe"
+    ],
+    "read_file": [
+      "/Users/jmlrt/.config/git/config.local",
+      "/Users/jmlrt/SynologyDrive/Dotfiles/git_config.local"
+    ],
+    "suppress_save_prompt": [],
+    "unix_socket": [],
+    "unix_socket_bind": [],
+    "unix_socket_dir": [],
+    "unix_socket_dir_bind": [],
+    "unix_socket_subtree": [],
+    "unix_socket_subtree_bind": [],
+    "write": [],
+    "write_file": []
+  },
+  "groups": {
+    "exclude": [],
+    "include": []
+  },
+  "hooks": {},
+  "linux": {
+    "af_unix_mediation": null,
+    "sandbox_policy": null
+  },
+  "meta": {
+    "author": null,
+    "description": "nolabs-ai/mistral-vibe + read access to dotfiles-backed vibe config so ~/.vibe/config.toml (symlink) resolves inside the sandbox + read on ~/.config/git/config.local (resolved: ~/SynologyDrive/Dotfiles/git_config.local; content verified 2026-12-28 = GPG signing key ID only, non-secret) so plain git works in-sandbox",
+    "name": "vibe-herdr",
+    "version": ""
+  },
+  "network": {
+    "allow_domain": [],
+    "allow_http2": false,
+    "approval_backends": {},
+    "approval_defaults": null,
+    "block": false,
+    "connect_port": [],
+    "credentials": [],
+    "custom_credentials": {},
+    "deny_domain": [],
+    "listen_port": [],
+    "listen_port_range": [],
+    "no_proxy": [],
+    "open_port": [],
+    "open_port_range": [],
+    "tls_intercept": null,
+    "upstream_bypass": [],
+    "upstream_proxy": null
+  },
+  "open_urls": {
+    "allow_localhost": true,
+    "allow_origins": [
+      "https://accounts.spotify.com",
+      "https://auth.mistral.ai",
+      "https://github.com"
+    ]
+  },
+  "packs": [],
+  "rollback": {
+    "exclude_globs": [],
+    "exclude_patterns": []
+  },
+  "security": {
+    "approval_backends": {},
+    "approval_defaults": null,
+    "capability_elevation": null,
+    "ipc_mode": null,
+    "process_info_mode": null,
+    "signal_mode": null,
+    "wsl2_proxy_policy": null
+  },
+  "session_hooks": {},
+  "skipdirs": [],
+  "unsafe_macos_seatbelt_rules": [],
+  "workdir": {
+    "access": "readwrite"
+  }
+}
