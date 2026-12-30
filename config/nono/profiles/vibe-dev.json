@@ -1,0 +1,371 @@
+{
+  "command_args": [],
+  "command_policies": {
+    "allow_writable_executables": false,
+    "approval_backends": {},
+    "approval_defaults": {
+      "backend": null,
+      "timeout_secs": null
+    },
+    "commands": {
+      "gh": {
+        "allow_direct_exec_bypass": [],
+        "allow_direct_exec_bypass_with_credentials": false,
+        "allow_writable_executable": false,
+        "can_use": [
+          "git"
+        ],
+        "executable": null,
+        "export_env": [],
+        "from": {
+          "session": {
+            "invocation_policy": null,
+            "sandbox": {
+              "allow_launch_services": false,
+              "allow_raw_file_credentials_in_chained_policy": false,
+              "argv_prepend": [],
+              "credentials": [
+                {
+                  "endpoint_policy": {
+                    "allow": [
+                      {
+                        "backend": null,
+                        "method": "GET",
+                        "path": "/**",
+                        "reason": null,
+                        "timeout_secs": null
+                      }
+                    ],
+                    "approve": [],
+                    "default": "deny",
+                    "deny": []
+                  },
+                  "name": "github-api"
+                }
+              ],
+              "environment": null,
+              "fs_read": [
+                "$HOME/.config/gh",
+                ".",
+                "$HOME/.local/state/gh",
+                "/System/Volumes/Preboot/Cryptexes/Rosetta"
+              ],
+              "fs_read_file": [
+                "$HOME/.config/gh/config.yml",
+                "$HOME/.config/gh/hosts.yml",
+                "/opt/homebrew/bin/gh",
+                "$HOME/.local/state/gh/state.yml",
+                "$HOME/.local/state/gh/device-id",
+                "$HOME/.CFUserTextEncoding",
+                "/Library/Preferences/Logging/com.apple.diagnosticd.filter.plist",
+                "/dev/dtracehelper"
+              ],
+              "fs_write": [],
+              "fs_write_file": [],
+              "network": null,
+              "open_urls": null,
+              "resources": null,
+              "stdio": null,
+              "use_credentials": []
+            }
+          }
+        },
+        "sandbox": null
+      },
+      "git": {
+        "allow_direct_exec_bypass": [],
+        "allow_direct_exec_bypass_with_credentials": false,
+        "allow_writable_executable": false,
+        "can_use": [],
+        "executable": null,
+        "export_env": [],
+        "from": {
+          "gh": {
+            "invocation_policy": null,
+            "sandbox": {
+              "allow_launch_services": false,
+              "allow_raw_file_credentials_in_chained_policy": false,
+              "argv_prepend": [],
+              "credentials": [],
+              "environment": {
+                "set_vars": {
+                  "GIT_CONFIG_COUNT": "1",
+                  "GIT_CONFIG_KEY_0": "credential.helper",
+                  "GIT_CONFIG_VALUE_0": ""
+                }
+              },
+              "fs_read": [
+                "$HOME/Code/skills",
+                "/System/Volumes",
+                "/Library/Preferences/Logging",
+                "."
+              ],
+              "fs_read_file": [
+                "/opt/homebrew/bin/git",
+                "@git:config-files",
+                "$HOME/.CFUserTextEncoding",
+                "/Library/Preferences/Logging/com.apple.diagnosticd.filter.plist",
+                "/dev/autofs_nowait"
+              ],
+              "fs_write": [
+                "$HOME/Code/skills",
+                "$TMPDIR"
+              ],
+              "fs_write_file": [
+                "/dev/dtracehelper"
+              ],
+              "network": {
+                "allow_domain": [
+                  "github.com",
+                  "codeload.github.com",
+                  "*.githubusercontent.com"
+                ]
+              },
+              "open_urls": null,
+              "resources": null,
+              "stdio": null,
+              "use_credentials": []
+            }
+          },
+          "session": {
+            "invocation_policy": null,
+            "sandbox": {
+              "allow_launch_services": false,
+              "allow_raw_file_credentials_in_chained_policy": false,
+              "argv_prepend": [],
+              "credentials": [],
+              "environment": {
+                "set_vars": {
+                  "GIT_CONFIG_COUNT": "1",
+                  "GIT_CONFIG_KEY_0": "credential.helper",
+                  "GIT_CONFIG_VALUE_0": ""
+                }
+              },
+              "fs_read": [
+                "$HOME/Code/skills",
+                "/System/Volumes",
+                "/Library/Preferences/Logging",
+                "."
+              ],
+              "fs_read_file": [
+                "/opt/homebrew/bin/git",
+                "@git:config-files",
+                "$HOME/.CFUserTextEncoding",
+                "/Library/Preferences/Logging/com.apple.diagnosticd.filter.plist",
+                "/dev/autofs_nowait"
+              ],
+              "fs_write": [
+                "$HOME/Code/skills",
+                "$TMPDIR"
+              ],
+              "fs_write_file": [
+                "/dev/dtracehelper"
+              ],
+              "network": {
+                "allow_domain": [
+                  "github.com",
+                  "codeload.github.com",
+                  "*.githubusercontent.com"
+                ]
+              },
+              "open_urls": null,
+              "resources": null,
+              "stdio": null,
+              "use_credentials": []
+            }
+          }
+        },
+        "sandbox": null
+      },
+      "sh": {
+        "allow_direct_exec_bypass": [],
+        "allow_direct_exec_bypass_with_credentials": false,
+        "allow_writable_executable": false,
+        "can_use": [],
+        "executable": null,
+        "export_env": [],
+        "from": {},
+        "sandbox": null
+      }
+    },
+    "credentials": {
+      "github-api": {
+        "aws_auth": null,
+        "base_url_env_var": null,
+        "credential_format": "Bearer {}",
+        "credential_key": "keyring://gh:github.com/vibe-dev-agent",
+        "env_var": "GH_TOKEN",
+        "inject_header": "Authorization",
+        "mode": null,
+        "path": null,
+        "source": null,
+        "tls_ca": null,
+        "tls_client_cert": null,
+        "tls_client_key": null,
+        "type": "proxy",
+        "upstream": "https://api.github.com"
+      }
+    },
+    "deny_direct_exec_bypass": [],
+    "entrypoint": null,
+    "executable_dirs": [],
+    "session_export_env": []
+  },
+  "commands": {
+    "allow": [],
+    "deny": []
+  },
+  "credential_capture": {},
+  "credential_providers": {},
+  "credential_routes": [],
+  "diagnostics": {
+    "network_denial_audit": {},
+    "redaction": {
+      "extra_env_vars": []
+    },
+    "suppress_system_services": []
+  },
+  "env_credentials": {},
+  "environment": {
+    "case_insensitive_vars": true,
+    "deny_vars": [
+      "*TOKEN*",
+      "*SECRET*",
+      "*PASSWORD*",
+      "*PASS*",
+      "*CREDENTIAL*",
+      "*KEY*",
+      "AWS_*",
+      "SSH_AUTH_SOCK",
+      "GIT_SSH",
+      "GIT_SSH_COMMAND",
+      "GIT_ASKPASS",
+      "GH_CONFIG_DIR",
+      "GH_HOST",
+      "NETRC",
+      "DOCKER_AUTH_CONFIG"
+    ]
+  },
+  "extends": [
+    "vibe-herdr-gh"
+  ],
+  "filesystem": {
+    "allow": [
+      "$HOME/Code/skills"
+    ],
+    "allow_file": [],
+    "bypass_protection": [],
+    "deny": [
+      "$HOME/.config/gh/hosts.yml",
+      "$HOME/.config/nono/profile-drafts"
+    ],
+    "read": [
+      "~/.config/gh"
+    ],
+    "read_file": [
+      "$HOME/.config/gh/config.yml"
+    ],
+    "suppress_save_prompt": [],
+    "unix_socket": [],
+    "unix_socket_bind": [],
+    "unix_socket_dir": [],
+    "unix_socket_dir_bind": [],
+    "unix_socket_subtree": [],
+    "unix_socket_subtree_bind": [],
+    "write": [],
+    "write_file": []
+  },
+  "groups": {
+    "exclude": [],
+    "include": [
+      "git_config"
+    ]
+  },
+  "hooks": {},
+  "linux": {
+    "af_unix_mediation": null,
+    "sandbox_policy": null
+  },
+  "meta": {
+    "author": null,
+    "description": "Dev profile for agent sessions: git + gh over HTTPS against GitHub only. A read-only fine-grained PAT held in the macOS Keychain is injected as GH_TOKEN only into gh/git command sandboxes via the nono proxy route; the route's endpoint policy allows GET only, so pushes, PR creation, and gist creation are blocked at the proxy. SSH keys, GPG keys, keychains, and cloud credentials stay blocked by the required deny groups. Secret-looking env vars are stripped from the session.",
+    "name": "vibe-dev",
+    "version": "0.1.0"
+  },
+  "network": {
+    "allow_domain": [
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "*.githubusercontent.com"
+    ],
+    "allow_http2": false,
+    "approval_backends": {},
+    "approval_defaults": null,
+    "block": false,
+    "connect_port": [],
+    "credentials": [
+      "github-git",
+      "github-codeload"
+    ],
+    "custom_credentials": {
+      "github-codeload": {
+        "credential_format": "Bearer {}",
+        "credential_key": "keyring://gh:github.com/vibe-dev-agent",
+        "endpoint_rules": [
+          {
+            "method": "GET",
+            "path": "/**"
+          }
+        ],
+        "env_var": "GH_TOKEN",
+        "inject_header": "Authorization",
+        "inject_mode": "header",
+        "upstream": "https://codeload.github.com"
+      },
+      "github-git": {
+        "credential_format": "x-access-token:{}",
+        "credential_key": "keyring://gh:github.com/vibe-dev-agent",
+        "endpoint_rules": [
+          {
+            "method": "GET",
+            "path": "/**"
+          },
+          {
+            "method": "POST",
+            "path": "/**/git-upload-pack"
+          }
+        ],
+        "env_var": "GH_TOKEN",
+        "inject_mode": "basic_auth",
+        "upstream": "https://github.com"
+      }
+    },
+    "deny_domain": [],
+    "listen_port": [],
+    "listen_port_range": [],
+    "no_proxy": [],
+    "open_port": [],
+    "open_port_range": [],
+    "tls_intercept": null,
+    "upstream_bypass": [],
+    "upstream_proxy": null
+  },
+  "packs": [],
+  "rollback": {
+    "exclude_globs": [],
+    "exclude_patterns": []
+  },
+  "security": {
+    "approval_backends": {},
+    "approval_defaults": null,
+    "capability_elevation": null,
+    "ipc_mode": null,
+    "process_info_mode": null,
+    "signal_mode": null,
+    "wsl2_proxy_policy": null
+  },
+  "session_hooks": {},
+  "skipdirs": [],
+  "unsafe_macos_seatbelt_rules": []
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://nono.sh/schemas/nono-profile.schema.json",
+  "extends": "vibe-herdr-gh",
+  "filesystem": {
+    "allow": [
+      "$HOME/Documents/PKM"
+    ]
+  },
+  "meta": {
+    "description": "Personal knowledge management profile: base agent profile plus read/write access to ~/Documents/PKM so agent sessions can file notes and docs into the PKM inbox. Egress restricted to the Mistral API (api.mistral.ai) via allow_domain default-deny proxy, set 2026-12-28 after probe verification \u2014 this profile processes untrusted clippings. No credential routes. Secrets remain blocked by the required deny groups.",
+    "name": "vibe-pkm",
+    "version": "0.2.0"
+  },
+  "network": {
+    "allow_domain": [
+      "api.mistral.ai"
+    ]
+  }
+}

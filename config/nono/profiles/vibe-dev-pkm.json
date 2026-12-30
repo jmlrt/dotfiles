@@ -1,0 +1,12 @@
+{
+  "$schema": "https://nono.sh/schemas/nono-profile.schema.json",
+  "extends": [
+    "vibe-dev",
+    "vibe-pkm"
+  ],
+  "meta": {
+    "description": "Combined profile for sessions that need both dev (git/gh via read-only GitHub route) and PKM (~/Documents/PKM read/write) access. Inherits everything from vibe-dev and vibe-pkm; merges are additive, so no restriction from either parent is weakened.",
+    "name": "vibe-dev-pkm",
+    "version": "0.1.0"
+  }
+}
