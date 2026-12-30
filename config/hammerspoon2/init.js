@@ -46,6 +46,8 @@ const thirdMoves = {
 const previousFrames = {}
 
 function setFrame(win, frame) {
+  // A no-op move must not overwrite the saved frame, or undo / max toggle restore the same frame.
+  if (win.frame.equals(frame)) return
   previousFrames[win.id] = win.frame
   win.moveAndResize(frame)
 }
