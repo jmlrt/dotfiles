@@ -61,9 +61,19 @@
 - In a worktree session, never commit onto a branch your session did not
   create; if `git branch --show-current` is not yours, stop.
 
+## Skills location
+
+- The single global skills directory is `~/.agents/skills/`, which Vibe scans
+  natively. Project skills live in `<project>/.agents/skills/`.
+- Create skills directly in those locations. If a skill-writing flow puts a
+  new global skill in `~/.vibe/skills/` (its coded default), move the folder
+  to `~/.agents/skills/` and delete the emptied `~/.vibe/skills/` directory.
+  Done when `~/.agents/skills/<name>/SKILL.md` exists and `~/.vibe/skills/`
+  is absent.
+
 ## Matt Pocock engineering skills
 
-- Installed globally (`~/.agents/skills/`, `~/.vibe/skills/`): `triage`,
+- Installed globally (`~/.agents/skills/`): `triage`,
   `to-tickets`, `to-spec`, `wayfinder`, `domain-modeling`, etc. Repos set up
   with this scaffold keep conventions in `docs/agents/` (`issue-tracker.md`,
   `triage-labels.md`, `domain.md`) and an `## Agent skills` block in AGENTS.md.
