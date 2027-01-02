@@ -36,8 +36,8 @@ uv tool install --editable ~/Code/clipmd
 uv tool install --editable ~/Code/spotfm
 uv tool install --editable ~/Code/toolbox/bw-backup
 
-mkdir -p ~/.vibe/skills
-ln -ns ~/Code/skills/<skill> ~/.vibe/skills/<skill>
+mkdir -p ~/.agents/skills
+ln -ns ~/Code/skills/skills/<skill> ~/.agents/skills/<skill>
 ```
 
 ## Notes
