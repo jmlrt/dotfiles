@@ -60,3 +60,12 @@
 - Local-only repo (no remote): work on `main` directly, no worktree needed.
 - In a worktree session, never commit onto a branch your session did not
   create; if `git branch --show-current` is not yours, stop.
+
+## Matt Pocock engineering skills
+
+- Installed globally (`~/.agents/skills/`, `~/.vibe/skills/`): `triage`,
+  `to-tickets`, `to-spec`, `wayfinder`, `domain-modeling`, etc. Repos set up
+  with this scaffold keep conventions in `docs/agents/` (`issue-tracker.md`,
+  `triage-labels.md`, `domain.md`) and an `## Agent skills` block in AGENTS.md.
+  When present, read those docs before filing/triaging tickets or using domain
+  vocabulary.
